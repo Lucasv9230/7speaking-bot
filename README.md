@@ -1,35 +1,47 @@
-# 7Speaking Bot + Gemini
+# 7Speaking AI — Assistant & Automatisation Gemini
 
-Extension Chrome Manifest V3 qui récupère les questions affichées sur 7Speaking et demande une proposition de réponse à l’API Gemini. Elle ajoute un panneau de contrôle sur le site.
+Extension Chrome (**Manifest V3**) exécutée dans le contexte de la page (`MAIN` world) sur `user.7speaking.com` pour assister et automatiser la navigation sur les leçons, quiz et tests avec l'API **Gemini** (`gemini-3.5-flash-lite`), accompagnée d'un panneau de contrôle flottant déplaçable et réductible.
+
+---
+
+## Fonctionnalités
+
+* **Navigation & enchaînement automatique (`Auto : ON / OFF`)** :
+  * Redirige vers `https://user.7speaking.com/workshop/news-based-lessons/news-lessons` et sélectionne une leçon ou un test au hasard.
+  * Détecte la fin d'un test ou d'un quiz pour enchaîner vers le module suivant.
+* **Pause lecture / vidéo & analyse contextuelle** :
+  * Attend une durée configurable avant le lancement du test lorsqu'un texte ou une vidéo est détecté (avec barre de progression).
+  * Capture le texte / la transcription de la leçon dans `sessionStorage`, l'analyse avec Gemini et réutilise ce contexte pour améliorer les réponses aux questions.
+* **Mode lent réglable (`Lent : ON / OFF`)** :
+  * Applique une pause aléatoire comprise entre une durée minimum et une durée maximum configurables entre deux itérations.
+* **Réponses assistées par Gemini** :
+  * Gère les choix multiples et les champs de saisie texte contrôlés par React (en tenant compte des indices affichés).
+  * Réessaie automatiquement en cas de surcharge temporaire de l'API (`503` / `429`).
+* **Panneau de contrôle flottant (`7Speaking AI`)** :
+  * Déplaçable par glisser-déposer, réductible (`—` / `+`), avec indicateur d'état, barre de progression et accès rapide aux réglages de temps et à la clé API.
+
+---
 
 ## Installation dans Chrome
 
 1. Téléchargez ou clonez ce dépôt sur votre ordinateur.
-2. Ouvrez `chrome://extensions` dans Chrome.
-3. Activez le **mode développeur**.
-4. Cliquez sur **Charger l’extension non empaquetée** et sélectionnez le dossier du projet.
-5. Ouvrez une page sur `user.7speaking.com`, puis configurez votre clé Gemini avec le bouton **Clé !** du panneau.
+2. Ouvrez `chrome://extensions` dans Chrome (ou `edge://extensions` dans Edge).
+3. Activez le **Mode développeur**.
+4. Cliquez sur **Charger l'extension non empaquetée** et sélectionnez le dossier du projet.
+5. Ouvrez `https://user.7speaking.com/` et configurez votre clé Gemini via le bouton **🔑 Clé !** si nécessaire.
 
-## Clé API Gemini
+---
 
-Créez votre propre clé dans [Google AI Studio](https://aistudio.google.com/apikey), puis saisissez-la dans le panneau de l’extension. La clé est enregistrée dans le stockage local du navigateur et n’est pas incluse dans ce dépôt.
+## Configuration de la clé API Gemini
 
-Ne publiez jamais une clé API dans le code ou sur GitHub. Une clé utilisée dans une publication doit être révoquée et remplacée depuis le service qui l’a émise. L’API Gemini peut entraîner des quotas ou des frais selon votre compte.
+Créez votre clé dans [Google AI Studio](https://aistudio.google.com/apikey), puis saisissez-la via le bouton **🔑 Clé !** du panneau. Elle est enregistrée dans le stockage du navigateur (`chrome.storage.local` / `localStorage`).
 
-## Publier sur GitHub
+### Clé API par défaut dans le code (optionnel)
 
-1. Créez un nouveau dépôt sur [GitHub](https://github.com/new). Ne cochez pas l’ajout automatique d’un README, puisque ce dépôt en contient déjà un.
-2. Dans le dossier du projet, ouvrez un terminal et exécutez les commandes suivantes en remplaçant l’adresse par celle de votre dépôt :
+Vous pouvez également définir une valeur par défaut dans `content.js` au niveau de `DEFAULT_API_KEY` :
 
-   ```sh
-   git add .
-   git commit -m "Préparer l’extension pour GitHub"
-   git branch -M main
-   git remote add origin https://github.com/VOTRE-NOM/7speaking-bot.git
-   git push -u origin main
-   ```
-
-## Fichiers
-
-- `manifest.json` : configuration de l’extension Chrome.
-- `content.js` : panneau de contrôle et automatisation de l’extension.
+```javascript
+const API_KEY_STORAGE_KEY = 'geminiApiKey';
+const MODEL_STORAGE_KEY = 'geminiModel';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+const DEFAULT_API_KEY = '';
