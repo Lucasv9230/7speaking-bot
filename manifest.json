@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "7Speaking Bot + Gemini",
+  "version": "7.22",
+  "description": "R\u00e9cup\u00e8re la question 7Speaking, demande la r\u00e9ponse \u00e0 Gemini via API et la renvoie sur la page",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://user.7speaking.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://user.7speaking.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end",
+      "world": "MAIN"
+    }
+  ]
+}
